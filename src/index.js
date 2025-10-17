@@ -15,3 +15,18 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+
+// Register service worker for production build (or when served over HTTPS)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swUrl = '/sw.js';
+    navigator.serviceWorker
+      .register(swUrl)
+      .then(reg => {
+        console.log('Service worker registered.', reg);
+      })
+      .catch(err => {
+        console.warn('Service worker registration failed:', err);
+      });
+  });
+}
